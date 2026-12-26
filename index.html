@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReelZ Social — публикация роликов канала «СамСаныч»</title>
+<style>
+  :root{--bg:#060C1A;--bg2:#0D1934;--gold1:#FFE9A8;--gold2:#FFA636;--cyan:#5FE9FF;--pink:#FF4D8D;--text:#D0DEF6;--line:#22304f}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(900px 500px at 15% -10%,#1b1740 0%,transparent 55%),radial-gradient(800px 450px at 110% 0%,#3a1430 0%,transparent 50%),var(--bg);min-height:100vh}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 22px 60px}
+  header{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+  header img{width:88px;height:88px;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:#121a2e;object-fit:cover}
+  h1{margin:0;font-size:34px;line-height:1.1;background:linear-gradient(180deg,var(--gold1),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{color:#ffd0d8;font-weight:700;margin-top:4px}
+  .slogan{color:var(--text);opacity:.8;font-size:14px}
+  .card{background:rgba(13,25,52,.72);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin:16px 0}
+  h2{font-size:20px;margin:0 0 10px;color:var(--gold1)}
+  p{margin:8px 0}
+  ul{margin:8px 0 0;padding-left:22px}
+  a{color:var(--cyan)}
+  footer{margin-top:28px;font-size:13px;opacity:.75;display:flex;gap:18px;flex-wrap:wrap}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px;color:#b9f4da}
+  @media(max-width:560px){header{flex-direction:column;text-align:center}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="avatar.png" alt="СамСаныч">
+    <div>
+      <h1>ReelZ Social</h1>
+      <div class="tag">🚫 Игровые новости • Факты • Курьёзы • Расследования</div>
+      <div class="slogan">Приложение автора канала «СамСаныч» для публикации собственных готовых видео в TikTok, YouTube, VK Видео и Instagram.</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>Что делает приложение</h2>
+    <p>ReelZ Social — настольное приложение (работает локально на компьютере автора), в котором автор канала «СамСаныч» готовит собственные короткие видео и публикует их в свои официальные аккаунты в социальных сетях.</p>
+    <p>Приложение использует официальные API платформ и публикует только тот контент, который создан самим автором канала. В TikTok приложение подключается к аккаунту автора через <b>Login with TikTok</b> и загружает готовый ролик через <b>Content Posting API</b> (Direct Post).</p>
+  </div>
+
+  <div class="card">
+    <h2>Как это работает</h2>
+    <ul>
+      <li>Автор входит в свой TikTok-аккаунт через официальную страницу авторизации TikTok и разрешает доступ к профилю (<code>user.info.basic</code>) и публикации видео (<code>video.publish</code>).</li>
+      <li>Автор выбирает готовый ролик в приложении, заполняет подпись и нажимает «Опубликовать».</li>
+      <li>Приложение загружает видеофайл в TikTok и создаёт публикацию в аккаунте автора от его имени.</li>
+      <li>Токены доступа и настройки хранятся только локально на компьютере автора и не передаются третьим лицам.</li>
+    </ul>
+    <p><span class="pill">Login Kit</span><span class="pill">Content Posting API</span><span class="pill">Direct Post</span></p>
+  </div>
+
+  <div class="card">
+    <h2>Для кого</h2>
+    <p>Приложение предназначено для личного использования автором канала «СамСаныч» (нейро-ведущий Самса) и не является публичным сервисом. Оно не собирает данные зрителей TikTok и не публикует контент третьих лиц.</p>
+    <p>Связь: <a href="mailto:ganstarnurbae@gmail.com">ganstarnurbae@gmail.com</a></p>
+  </div>
+
+  <footer>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="terms.html">Пользовательское соглашение</a>
+    <a href="callback.html">Страница входа</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход выполнен — ReelZ Social</title>
+<style>
+  body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:#D0DEF6;background:#060C1A;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .card{max-width:620px;margin:20px;background:#0D1934;border:1px solid #22304f;border-radius:18px;padding:26px 28px}
+  h1{font-size:22px;margin:0 0 10px;color:#FFE9A8}
+  textarea{width:100%;min-height:92px;margin-top:10px;background:#060C1A;color:#D0DEF6;border:1px solid #22304f;border-radius:10px;padding:10px;font:13px/1.45 Consolas,monospace}
+  button{margin-top:10px;border:0;border-radius:10px;background:linear-gradient(135deg,#7c5cff,#ff4d8d);color:#fff;font-weight:700;padding:10px 16px;cursor:pointer}
+  .ok{color:#b9f4da}
+  .err{color:#ffb3bd}
+  a{color:#5FE9FF}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="title">Завершение входа…</h1>
+  <div id="msg">Проверяем ответ платформы.</div>
+  <textarea id="url" readonly hidden></textarea>
+  <div><button id="copy" type="button" hidden>Скопировать адрес</button></div>
+  <p><a href="index.html">ReelZ Social</a></p>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var title = document.getElementById('title'), msg = document.getElementById('msg');
+  var urlBox = document.getElementById('url'), copyBtn = document.getElementById('copy');
+  if (q.get('error')) {
+    title.textContent = 'Вход не завершён';
+    msg.innerHTML = '<span class="err">' + (q.get('error_description') || q.get('error')) + '</span>. Вернитесь в приложение ReelZ и попробуйте ещё раз.';
+    return;
+  }
+  if (!q.get('code')) {
+    title.textContent = 'ReelZ Social';
+    msg.textContent = 'Это служебная страница для возврата после входа через социальную сеть. Откройте приложение ReelZ и нажмите «Войти» в разделе «Соцсети».';
+    return;
+  }
+  title.textContent = 'Вход выполнен ✓';
+  msg.innerHTML = '<span class="ok">Платформа вернула код авторизации.</span><br>Скопируйте адрес этой страницы (он содержит код) и вставьте его в приложении ReelZ в поле «Завершить вход».';
+  urlBox.hidden = false; urlBox.value = location.href; copyBtn.hidden = false;
+  copyBtn.onclick = function(){
+    urlBox.select();
+    try { navigator.clipboard.writeText(urlBox.value); copyBtn.textContent = 'Скопировано ✓'; }
+    catch(e) { document.execCommand('copy'); copyBtn.textContent = 'Скопировано ✓'; }
+  };
+})();
+</script>
+</body>
+</html>
